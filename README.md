@@ -8,7 +8,7 @@ to keep guest data longer than needed.
 
 ## Project status
 
-Version: 0.1.0-alpha
+Version: 0.2.0-alpha
 
 This project is currently in active development.
 Not yet recommended for production use.
@@ -65,18 +65,22 @@ Every run writes one row without customer data to the table
 
 ## Testing
 
-Version 0.1.0-alpha has been tested in an isolated Docker environment
-with TastyIgniter 4.6.2, Cart 4.9.0 and PHP 8.3 using synthetic data:
-dry run, live deletion of past orders including items, totals, payment
-logs, status history and PrintOrders jobs, reservation anonymization,
-protection of today's and future orders and reservations, deletion of
-abandoned checkouts, run history.
+Version 0.1.0-alpha was tested in an isolated Docker environment
+with synthetic data: dry run, live deletion of past orders, reservation
+anonymization, protection of today's and future records, abandoned
+checkouts, run history.
 
-Not yet tested: anonymize mode for orders, purge of anonymized rows,
-admin panel display of anonymized records, tables with more than
-500 due rows.
+Version 0.2.0-alpha adds a check suite (`tests/checks.php`, 25 checks)
+that covers every rule, including anonymize and purge for orders,
+delete mode for reservations and batches of more than 500 rows. It
+runs inside one database transaction that is rolled back, so it can
+be repeated on a development installation without leaving traces:
 
-Test in an isolated development environment with synthetic data first.
+    php artisan datacleanup:run --install
+    php artisan tinker --execute="require 'extensions/datacleanup/retention/tests/checks.php';"
+
+Not yet tested: the admin panel display of anonymized records with
+real theme templates, and production load.
 
 ## Important
 
@@ -97,7 +101,7 @@ This extension is not a legal compliance tool.
 - [x] First integration test in an isolated Docker environment
 - [ ] Customer account cleanup (inactive accounts)
 - [ ] Administration interface
-- [ ] Automated regression test suite
+- [x] Check suite in the repository (tests/checks.php)
 - [ ] Composer distribution
 
 ## Installation

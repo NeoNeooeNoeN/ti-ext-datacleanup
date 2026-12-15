@@ -11,6 +11,7 @@ class Run extends Command
         {--dry-run : Count only, change nothing (overrides config dry_run = false)}
         {--force : Change data even if config has enabled = false or dry_run = true}
         {--only= : Comma-separated subset: orders, reservations, misc}
+        {--install : Create the run history table and exit}
         {--rules : Show the effective rules and exit}
         {--history : Show the most recent runs and exit}';
 
@@ -24,6 +25,13 @@ class Run extends Command
             $this->error('Configuration error: '.$e->getMessage());
 
             return 1;
+        }
+
+        if ($this->option('install')) {
+            Cleanup::install();
+            $this->info('Run history table '.Cleanup::RUNS_TABLE.' is ready.');
+
+            return 0;
         }
 
         if ($this->option('rules')) {

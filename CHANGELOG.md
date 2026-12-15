@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0-alpha - 2026-12-15
+
+### Added
+
+- `datacleanup:run --install` creates the run history table without running anything
+- Check suite `tests/checks.php` (25 checks, runs inside one rolled-back transaction):
+  configuration validation, anonymize/delete/purge/off for orders, open-order protection
+  and reporting, abandoned checkouts, reservations in batches of more than 500 rows,
+  reservation delete mode, carts and notifications, dry run, run history
+- `tests/run-checks-docker.sh` to run the suite in a Docker Compose development container
+
+### Tested
+
+- All 25 checks pass against TastyIgniter 4.6.2, Cart 4.9.0, Reservation 4.3.0, PHP 8.3
+
 ## 0.1.0-alpha - 2026-12-15
 
 ### Added

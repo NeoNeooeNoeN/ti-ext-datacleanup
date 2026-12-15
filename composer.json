@@ -1,6 +1,6 @@
 {
     "name": "neoneooenoen/ti-ext-datacleanup",
-    "version": "0.1.0-alpha",
+    "version": "0.2.0-alpha",
     "type": "tastyigniter-package",
     "require": {
         "tastyigniter/core": "^4.6",

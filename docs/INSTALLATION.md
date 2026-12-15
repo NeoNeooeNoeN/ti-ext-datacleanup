@@ -1,6 +1,6 @@
 # Installation
 
-DataCleanup 0.1.0-alpha is experimental software.
+DataCleanup 0.2.0-alpha is experimental software.
 Use an isolated development environment with synthetic data.
 
 ## Requirements
@@ -29,7 +29,8 @@ TastyIgniter 4 has no `extension:install` artisan command;
 `igniter:extension-install` only works for marketplace packages.
 
 The extension is disabled and in dry-run mode by default.
-The run history table `datacleanup_runs` is created on the first run.
+The run history table `datacleanup_runs` is created on the first run,
+or explicitly with `php artisan datacleanup:run --install`.
 
 ## Configuration
 
@@ -76,6 +77,7 @@ After configuration changes, run:
 ## Available commands
 
     php artisan datacleanup:run                # scheduled behaviour (honours enabled and dry_run)
+    php artisan datacleanup:run --install      # create the run history table only
     php artisan datacleanup:run --rules        # effective rules
     php artisan datacleanup:run --dry-run      # count only
     php artisan datacleanup:run --force        # change data now, regardless of enabled/dry_run
@@ -119,6 +121,16 @@ Delete (reservations): reservations, reservation_tables, status_history,
 assignable_logs.
 
 Customer accounts and their saved addresses are never changed.
+
+## Check suite (development installations only)
+
+    php artisan datacleanup:run --install
+    php artisan tinker --execute="require 'extensions/datacleanup/retention/tests/checks.php';"
+
+Expected: `PASSED: 25/25`. The suite seeds synthetic orders and
+reservations inside one transaction and rolls it back; configuration
+is overridden in memory and config.php is not changed. Do not run it
+against production data anyway.
 
 ## Known limitations
 

@@ -384,6 +384,12 @@ class Cleanup
         return $cache[$table.'.'.$column] ??= Schema::hasColumn($table, $column);
     }
 
+    /** Creates the run history table. Called by every run and by `datacleanup:run --install`. */
+    public static function install(): void
+    {
+        self::ensureRunsTable();
+    }
+
     private static function ensureRunsTable(): void
     {
         if (self::hasTable(self::RUNS_TABLE)) {
