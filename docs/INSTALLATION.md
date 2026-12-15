@@ -20,8 +20,13 @@ Place the extension files in:
 From the TastyIgniter application directory, run:
 
     php artisan optimize:clear
-    php artisan extension:install datacleanup.retention
+    php artisan tinker --execute="\$m = resolve(Igniter\System\Classes\ExtensionManager::class); \$m->loadExtensions(); \$m->installExtension('datacleanup.retention', '0.1.0-alpha');"
+    php artisan optimize:clear
     php artisan datacleanup:run --rules
+
+Alternatively install it from the admin panel under System > Extensions.
+TastyIgniter 4 has no `extension:install` artisan command;
+`igniter:extension-install` only works for marketplace packages.
 
 The extension is disabled and in dry-run mode by default.
 The run history table `datacleanup_runs` is created on the first run.
@@ -46,7 +51,7 @@ actual PHP true or false values, not strings.
 | reservations.mode | delete, anonymize or off |
 | reservations.after_days | Reservation date at least this many days in the past (minimum 1) |
 | reservations.purge_anonymized_after_days | Hard-delete anonymized reservations, 0 = never |
-| carts_after_hours | Delete abandoned carts after this many hours, 0 = never |
+| carts_after_hours | Delete stored carts of logged-in customers after this many hours, 0 = never. Guest carts live in the PHP session (SESSION_LIFETIME) |
 | notifications_after_days | Delete admin notifications after this many days, 0 = never |
 | table_holds_after_hours | Delete expired table holds after this many hours, 0 = never |
 
@@ -117,7 +122,7 @@ Customer accounts and their saved addresses are never changed.
 
 ## Known limitations
 
-- Not yet tested against a live installation.
+- Tested once in an isolated Docker environment, not in production.
 - Anonymized orders show "Guest Anonymized" and
   `anonymized@datacleanup.invalid` in the admin panel.
 - Mail logs outside the database (for example Mailpit or a mail

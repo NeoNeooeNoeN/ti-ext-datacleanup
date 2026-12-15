@@ -37,6 +37,9 @@ class Cleanup
 
     public const LAST_NAME = 'Anonymized';
 
+    /** Table of the TastyIgniter Cart extension (Igniter\Cart\Models\Cart). */
+    private const CART_TABLE = 'igniter_cart_cart';
+
     private const BATCH = 500;
 
     /**
@@ -162,12 +165,17 @@ class Cleanup
         }
     }
 
+    /** Both settings may be stored as a single id or as an array of ids. */
     private static function finalOrderStatuses(): array
     {
-        return array_values(array_filter([
-            (int)setting('completed_order_status', 0),
-            (int)setting('canceled_order_status', 0),
-        ]));
+        $ids = [];
+        foreach (['completed_order_status', 'canceled_order_status'] as $key) {
+            foreach ((array)setting($key, []) as $id) {
+                $ids[] = (int)$id;
+            }
+        }
+
+        return array_values(array_unique(array_filter($ids, fn(int $id): bool => $id > 0)));
     }
 
     private static function anonymizeOrders(array $ids): void
@@ -303,8 +311,9 @@ class Cleanup
 
     private static function misc(array $rules, bool $dryRun, array &$counts): void
     {
-        if ($rules['carts_after_hours'] > 0 && self::hasTable('cart')) {
-            $q = DB::table('cart')->where('updated_at', '<=', now()->subHours($rules['carts_after_hours']));
+        // Stored carts of logged-in customers. Guest carts live in the PHP session and expire with it.
+        if ($rules['carts_after_hours'] > 0 && self::hasTable(self::CART_TABLE)) {
+            $q = DB::table(self::CART_TABLE)->where('updated_at', '<=', now()->subHours($rules['carts_after_hours']));
             $counts['carts_deleted'] = $dryRun ? $q->count() : $q->delete();
         }
 

@@ -26,7 +26,7 @@ Disabled and in dry-run mode by default.
 | Reservations whose date is over | daily at 00:00, at least 1 day in the past | anonymize (default) or delete |
 | Reservations today or later | never | untouched |
 | Anonymized rows | `purge_anonymized_after_days`, default never | hard delete after retention period |
-| Abandoned carts | hourly, 24 hours after last change | deleted |
+| Stored carts of logged-in customers | hourly, 24 hours after last change | deleted (guest carts live in the PHP session) |
 | Admin notifications (contain guest names) | hourly, older than 30 days | deleted |
 | Expired reservation table holds | hourly, older than 24 hours | deleted |
 | Customer accounts | never | not part of this extension |
@@ -65,10 +65,16 @@ Every run writes one row without customer data to the table
 
 ## Testing
 
-Version 0.1.0-alpha has been syntax-checked against PHP 8.3.
-It has not yet been run against a live installation.
-Table and column names are taken from the TastyIgniter 4.6.2,
-Cart 4.9.0, Reservation 4.3.0 and User 4.4.0 sources.
+Version 0.1.0-alpha has been tested in an isolated Docker environment
+with TastyIgniter 4.6.2, Cart 4.9.0 and PHP 8.3 using synthetic data:
+dry run, live deletion of past orders including items, totals, payment
+logs, status history and PrintOrders jobs, reservation anonymization,
+protection of today's and future orders and reservations, deletion of
+abandoned checkouts, run history.
+
+Not yet tested: anonymize mode for orders, purge of anonymized rows,
+admin panel display of anonymized records, tables with more than
+500 due rows.
 
 Test in an isolated development environment with synthetic data first.
 
@@ -88,7 +94,7 @@ This extension is not a legal compliance tool.
 - [x] Order and reservation deletion
 - [x] Abandoned checkout, cart, notification and table hold cleanup
 - [x] Dry run, forced run, rules overview, run history
-- [ ] Integration tests against a live installation
+- [x] First integration test in an isolated Docker environment
 - [ ] Customer account cleanup (inactive accounts)
 - [ ] Administration interface
 - [ ] Automated regression test suite

@@ -58,7 +58,8 @@ return [
         'purge_anonymized_after_days' => 0,
     ],
 
-    // Abandoned carts (cart table) this many hours after their last change. 0 = never. Runs hourly.
+    // Stored carts of logged-in customers this many hours after their last change. 0 = never. Runs hourly.
+    // Guest carts live in the PHP session; their lifetime is SESSION_LIFETIME in .env (minutes).
     'carts_after_hours' => 24,
 
     // Admin notifications (contain customer names) after this many days. 0 = never. Runs hourly.

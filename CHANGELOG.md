@@ -19,4 +19,13 @@
 
 ### Tested
 
-- PHP 8.3 syntax check only. No integration tests yet.
+- PHP 8.3 syntax check
+- Isolated Docker environment, TastyIgniter 4.6.2, Cart 4.9.0, synthetic data:
+  dry run, live deletion of 7 past orders with all child rows and PrintOrders jobs,
+  reservation anonymization, protection of today's and future records,
+  deletion of an abandoned checkout, run history
+
+### Fixed during testing
+
+- `completed_order_status` / `canceled_order_status` may be stored as arrays; previously cast to 1
+- Cart table is `igniter_cart_cart`, not `cart`
