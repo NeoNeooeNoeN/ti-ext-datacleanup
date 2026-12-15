@@ -29,3 +29,4 @@
 
 - `completed_order_status` / `canceled_order_status` may be stored as arrays; previously cast to 1
 - Cart table is `igniter_cart_cart`, not `cart`
+- `run_at` and "today" now use the TastyIgniter `timezone` setting; the application clock is usually UTC, so a 00:00 run would have missed the last hour of the local day

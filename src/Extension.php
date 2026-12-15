@@ -32,6 +32,7 @@ class Extension extends BaseExtension
         // Daily: orders and reservations whose day is over.
         $schedule->command('datacleanup:run --only=orders,reservations')
             ->dailyAt(Configuration::runAt())
+            ->timezone(Configuration::timezone())
             ->withoutOverlapping(60)
             ->name('datacleanup-daily');
 

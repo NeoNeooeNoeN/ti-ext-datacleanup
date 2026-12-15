@@ -40,7 +40,7 @@ actual PHP true or false values, not strings.
 | --- | --- |
 | enabled | Enable the scheduled runs |
 | dry_run | Count and log only, never change data |
-| run_at | Daily run time HH:MM in the application timezone |
+| run_at | Daily run time HH:MM in the TastyIgniter timezone setting |
 | orders.mode | delete, anonymize or off |
 | orders.after_days | Order date at least this many days in the past (minimum 1) |
 | orders.include_open | Also orders without a final status once their day is over |

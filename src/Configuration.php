@@ -38,6 +38,20 @@ class Configuration
         return $value;
     }
 
+    /**
+     * Timezone for "today" and for run_at: the TastyIgniter setting "timezone", falling back to
+     * the application timezone. The application usually runs in UTC, but "yesterday" must be
+     * judged in local time, otherwise a 00:00 run would miss the last hour of the day.
+     */
+    public static function timezone(): string
+    {
+        $tz = setting('timezone', '');
+
+        return is_string($tz) && $tz !== '' && in_array($tz, timezone_identifiers_list(), true)
+            ? $tz
+            : (string)config('app.timezone', 'UTC');
+    }
+
     /** All rules, validated and with minimums applied. */
     public static function rules(): array
     {
@@ -45,6 +59,7 @@ class Configuration
             'enabled' => self::enabled(),
             'dry_run' => self::dryRun(),
             'run_at' => self::runAt(),
+            'timezone' => self::timezone(),
             'orders.mode' => self::mode('orders.mode'),
             'orders.after_days' => self::int('orders.after_days', 1),
             'orders.include_open' => self::bool('orders.include_open'),

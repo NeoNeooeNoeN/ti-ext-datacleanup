@@ -2,6 +2,7 @@
 
 namespace DataCleanup\Retention;
 
+use Carbon\Carbon;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -104,7 +105,7 @@ class Cleanup
             $old = DB::table('orders')
                 ->where('processed', 1)
                 ->whereNotIn('status_id', $finalStatuses ?: [-1])
-                ->whereDate('order_date', '<=', today()->subDays($rules['orders.report_open_after_days']))
+                ->whereDate('order_date', '<=', self::today()->subDays($rules['orders.report_open_after_days']))
                 ->count();
             $counts['orders_open_old'] = $old;
             if ($old > 0) {
@@ -134,7 +135,7 @@ class Cleanup
         //    no matter when the order was placed.
         $due = DB::table('orders')
             ->where('processed', 1)
-            ->whereDate('order_date', '<=', today()->subDays($rules['orders.after_days']));
+            ->whereDate('order_date', '<=', self::today()->subDays($rules['orders.after_days']));
         if (!$includeOpen) {
             $due->whereIn('status_id', $finalStatuses);
         }
@@ -157,7 +158,7 @@ class Cleanup
             $counts['orders_purged'] = self::inBatches(
                 DB::table('orders')
                     ->where('email', self::EMAIL)
-                    ->whereDate('order_date', '<=', today()->subDays($rules['orders.purge_anonymized_after_days'])),
+                    ->whereDate('order_date', '<=', self::today()->subDays($rules['orders.purge_anonymized_after_days'])),
                 'order_id',
                 $dryRun,
                 fn(array $ids) => self::deleteOrders($ids, $rules['orders.related_tables']),
@@ -251,7 +252,7 @@ class Cleanup
         }
 
         // Only dates far enough in the past. Today and the future always stay.
-        $due = DB::table('reservations')->whereDate('reserve_date', '<=', today()->subDays($rules['reservations.after_days']));
+        $due = DB::table('reservations')->whereDate('reserve_date', '<=', self::today()->subDays($rules['reservations.after_days']));
 
         if ($mode === Configuration::DELETE) {
             $counts['reservations_deleted'] = self::inBatches(clone $due, 'reservation_id', $dryRun, fn(array $ids) => self::deleteReservations($ids));
@@ -270,7 +271,7 @@ class Cleanup
             $counts['reservations_purged'] = self::inBatches(
                 DB::table('reservations')
                     ->where('email', self::EMAIL)
-                    ->whereDate('reserve_date', '<=', today()->subDays($rules['reservations.purge_anonymized_after_days'])),
+                    ->whereDate('reserve_date', '<=', self::today()->subDays($rules['reservations.purge_anonymized_after_days'])),
                 'reservation_id',
                 $dryRun,
                 fn(array $ids) => self::deleteReservations($ids),
@@ -361,6 +362,12 @@ class Cleanup
         }
 
         return $total;
+    }
+
+    /** Today's date in the restaurant's timezone, see Configuration::timezone(). */
+    private static function today(): Carbon
+    {
+        return Carbon::today(Configuration::timezone());
     }
 
     private static function hasTable(string $name): bool

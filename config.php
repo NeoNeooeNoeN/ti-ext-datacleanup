@@ -14,7 +14,8 @@ return [
     // true = count and log only, never change data (also applies to scheduled runs).
     'dry_run' => true,
 
-    // Daily run time (HH:MM, application timezone). 00:00 = midnight after the order/reservation day.
+    // Daily run time (HH:MM) in the TastyIgniter 'timezone' setting (fallback: application timezone).
+    // 00:00 = midnight after the order/reservation day, local time.
     'run_at' => '00:00',
 
     'orders' => [
