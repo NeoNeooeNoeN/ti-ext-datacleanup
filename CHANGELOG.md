@@ -1,0 +1,22 @@
+# Changelog
+
+## 0.1.0-alpha - 2026-12-15
+
+### Added
+
+- Daily anonymization or deletion of orders whose pickup/delivery day is over
+- Daily anonymization or deletion of reservations whose date is over
+- Deletion of abandoned checkouts after a configurable number of hours
+- Hourly deletion of abandoned carts, admin notifications and expired table holds
+- Optional hard deletion of anonymized rows after a retention period
+- Protection of today's and future orders and reservations
+- Optional protection of orders without a final status, with reporting
+- Configurable related tables deleted together with an order
+- Strict configuration validation
+- Batched processing in short transactions
+- Run history table `datacleanup_runs`
+- CLI: `datacleanup:run` with `--rules`, `--dry-run`, `--force`, `--only`, `--history`
+
+### Tested
+
+- PHP 8.3 syntax check only. No integration tests yet.

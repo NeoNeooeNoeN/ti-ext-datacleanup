@@ -1,0 +1,25 @@
+{
+    "name": "neoneooenoen/ti-ext-datacleanup",
+    "version": "0.1.0-alpha",
+    "type": "tastyigniter-package",
+    "require": {
+        "tastyigniter/core": "^4.6",
+        "tastyigniter/ti-ext-cart": "^4.9",
+        "tastyigniter/ti-ext-reservation": "^4.0",
+        "php": "^8.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "DataCleanup\\Retention\\": "src/"
+        }
+    },
+    "extra": {
+        "tastyigniter-extension": {
+            "code": "datacleanup.retention",
+            "name": "DataCleanup",
+            "description": "Scheduled deletion or anonymization of past orders, reservations and abandoned carts for TastyIgniter 4."
+        }
+    },
+    "description": "Scheduled deletion or anonymization of past orders, reservations and abandoned carts for TastyIgniter 4.",
+    "license": "MIT"
+}
